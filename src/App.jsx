@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter,Routes,Route } from 'react-router-dom';
+import { FloatingWhatsApp } from '@dxkit-org/react-floating-whatsapp'
 import Home from './pages/Home';
 import Products from './pages/Products';
 import Contacts from './pages/Contact';
@@ -39,6 +40,10 @@ const App = () => {
     })
   }
 
+  const handleSubmit=(value)=>{
+    console.log("TTT",value)
+  }
+
   useEffect(()=>{
     getLocation();
   },[])
@@ -46,7 +51,6 @@ const App = () => {
   //Load cart from local Storage on Initial render
   useEffect(()=>{
     const storeCart = localStorage.getItem('cartItem');
-    console.log("TTyyyyyyT",storeCart);
     
     if(storeCart){
       setCartItem(JSON.parse(storeCart))
@@ -71,6 +75,17 @@ const App = () => {
       <Route path='/cart' element={<Cart location={location} getLocation={getLocation} />}></Route>
     </Routes>
     <Footer/>
+    <FloatingWhatsApp
+      phoneNumber='8959019314'
+      accountName='Customer Support'
+      onSubmit={(e)=>handleSubmit(e.target.value)}
+      className='custom-whatsapp-widget'
+      buttonStyle={{ backgroundColor: '#25D366' }}
+      chatboxStyle={{ borderRadius: '20px' }}
+      darkMode={true}
+      notification={true}
+      notificationDelay={30}
+    />
     </BrowserRouter>
   );
 };
